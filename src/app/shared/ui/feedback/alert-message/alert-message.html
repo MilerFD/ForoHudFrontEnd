@@ -1,0 +1,7 @@
+<div role="alert" [class]="getClassAlert(type()) ">
+    @if(icon()){
+    <span [class]="icon()"></span>
+    }
+    <div> {{title()}} </div>
+    <span> {{description()}} </span>
+</div>

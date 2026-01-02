@@ -13,7 +13,33 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@dashboard/*": [
+        "./src/app/features/dashboard/*"
+      ],
+      "@auth/*": [
+        "./src/app/features/auth/*"
+      ],
+      "@environments/*": [
+        "./src/environments/*"
+      ],
+      "@shared/*": [
+        "./src/app/shared/*"
+      ],
+      "@utils/*": [
+        "./src/app/utils/*"
+      ],
+      "@core-interceptors/interceptors/*": [
+        "./src/app/core/interceptors/*"
+      ],
+      "@core-http/http/*": [
+        "./src/app/core/http/*"
+      ],
+      "@core/*": [
+        "./src/app/core/*"
+      ]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

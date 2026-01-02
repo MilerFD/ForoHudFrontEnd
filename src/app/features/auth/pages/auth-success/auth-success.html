@@ -1,0 +1,46 @@
+<div class="bg-linear-to-br  min-h-screen flex items-center justify-center p-4">
+
+    <div class="w-full max-w-md">
+        <!-- Card Principal -->
+        <div class="card  shadow-2xl">
+            <div class="card-body items-center text-center p-8">
+
+                <!-- Icono de Éxito -->
+                <div class="mb-6">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                        <icon class="text-5xl text-green-600" name="mdi:account-success-outline"></icon>
+                    </div>
+                </div>
+
+                <!-- Título -->
+                <h1 class="card-title text-3xl font-bold mb-2 text-success">
+                    ¡Éxito!
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-lg font-semibold  mb-4">
+                    Hola {{this.authService.user?.nombre}}, tu cuenta ha sido creada
+                </p>
+
+                <!-- Descripción -->
+                <p class=" text-base leading-relaxed mb-6">
+                    Bienvenido a nuestra plataforma. Tu cuenta está lista para usar. Ahora puedes acceder a todos
+                    nuestros servicios.
+                </p>
+
+
+                <!-- Botones -->
+                <div class="card-actions w-full flex flex-col gap-3">
+                    <button class="btn btn-primary w-full text-white" routerLink="/">
+                        Ir al panel administrativo
+                    </button>
+                    <button class="btn btn-outline w-full" routerLink="/">
+                        Volver al Inicio
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>

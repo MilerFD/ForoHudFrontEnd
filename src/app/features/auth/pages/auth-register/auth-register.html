@@ -1,0 +1,43 @@
+<form class="card w-full max-w-sm bg-base-200/80 border border-base-300 shadow-xl" [formGroup]="registerForm"
+    (ngSubmit)="onSubmit()">
+    <div class="card-body space-y-4">
+        <!-- Título / descripción -->
+        <div>
+            <h2 class="card-title text-lg">Crear cuenta</h2>
+            <p class="text-sm text-base-content/70">
+                Regístrate para acceder al contenido de la plataforma.
+            </p>
+        </div>
+        <!-- Nombre -->
+        <input-text label="Nombre" controlName="nombre" [formGroup]="registerForm"
+            icon="mdi:account-outline"></input-text>
+
+        <!-- Correo -->
+        <input-email label="Correo" controlName="email" icon="mdi:email-outline"
+            [formGroup]="registerForm"></input-email>
+
+        <!-- Contraseña -->
+        <password-field label="Contraseña" controlName="password" [formGroup]="registerForm" />
+
+        <!-- Confirmar Contraseña -->
+        <password-field label="Confirmar contraseña" controlName="confirmPassword" [formGroup]="registerForm" />
+
+        <!-- Botón principal -->
+        <div class="form-control mt-2">
+            <button type="submit" class="btn btn-primary w-full"
+                [disabled]="isSubmit() || registerForm.pending || registerForm.disabled">
+                @if(isSubmit()){
+                <span class="loading loading-dots loading-sm"></span>
+                }@else {
+                Registrarme
+                }
+            </button>
+        </div>
+
+        <!-- Enlace alterno -->
+        <p class="text-center text-xs text-base-content/70">
+            ¿Ya tienes cuenta?
+            <a class="link link-primary link-hover text-xs" routerLink="auth/login">Inicia sesión</a>
+        </p>
+    </div>
+</form>

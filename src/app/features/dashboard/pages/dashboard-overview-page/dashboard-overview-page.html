@@ -1,0 +1,14 @@
+<div class="flex justify-end py-3">
+    <dashboard-search (searchChange)="valueInputSearch.set($event)"></dashboard-search>
+</div>
+<div class="flex justify-center items-center">
+    @if(listarTopicos.isLoading()){
+    <loading></loading>
+    }
+    @if(listarTopicos.hasValue()){
+    <dashboard-card [topicos]="listarTopicos.value()"></dashboard-card>
+    }
+    @if(!listarTopicos.hasValue() && !listarTopicos.isLoading()) {
+    <feedback-empty-result></feedback-empty-result>
+    }
+</div>
