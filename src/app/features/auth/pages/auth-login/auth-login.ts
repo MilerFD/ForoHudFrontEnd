@@ -53,35 +53,34 @@ export class AuthLogin {
           this.authService.handleAuthSuccess(success);
           this.router.navigateByUrl("/");
         }),
-      finalize(() => {
-        this.loginForm.enable();
-        this.isSubmit.set(false);
-      }),
-catchError((error: ApiError) => {
-  if (error.kind === "validation") {
-    queueMicrotask(() => {
-      error.fieldErrors.forEach((value: FieldError) => {
-        const control = this.loginForm.get(value.field);
-        if (control) {
-          control.setErrors({
-            serverError: value.message
-          });
-          control.markAllAsTouched();
-        }
-      })
-    });
-  }
-  if (error.kind === "http" && error.status === 403) {
-    //? Correo electrónico o contraseña incorrectos.
-    queueMicrotask(() => {
-      this.loginForm.setErrors({
-        invalidCredentials: 'Correo o contraseña incorrectos.'
-      });
-    })
-  }
-  console.log(error);
-  return throwError(() => error);
-})
+        finalize(() => {
+          this.loginForm.enable();
+          this.isSubmit.set(false);
+        }),
+        catchError((error: ApiError) => {
+          if (error.kind === "validation") {
+            queueMicrotask(() => {
+              error.fieldErrors.forEach((value: FieldError) => {
+                const control = this.loginForm.get(value.field);
+                if (control) {
+                  control.setErrors({
+                    serverError: value.message
+                  });
+                  control.markAllAsTouched();
+                }
+              })
+            });
+          }
+          if (error.kind === "http" && (error.status === 403 || error.status === 401)) {
+            //? Correo electrónico o contraseña incorrectos.
+            queueMicrotask(() => {
+              this.loginForm.setErrors({
+                invalidCredentials: 'Correo o contraseña incorrectos.'
+              });
+            })
+          }
+          return throwError(() => error);
+        })
       )
       .subscribe();
 
