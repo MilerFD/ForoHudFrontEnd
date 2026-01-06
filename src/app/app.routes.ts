@@ -6,6 +6,10 @@ export const routes: Routes = [
         loadChildren: () => import("@auth/auth.routes")
     },
     {
+        path: "topico",
+        loadChildren: () => import("@topico/topico.routes")
+    },
+    {
         path: "",
         loadChildren: () => import("@dashboard/dashboard.routes")
     },

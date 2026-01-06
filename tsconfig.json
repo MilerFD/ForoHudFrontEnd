@@ -21,6 +21,9 @@
       "@auth/*": [
         "./src/app/features/auth/*"
       ],
+      "@topico/*": [
+        "./src/app/features/topico/*"
+      ],
       "@environments/*": [
         "./src/environments/*"
       ],

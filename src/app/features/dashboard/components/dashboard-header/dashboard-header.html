@@ -11,7 +11,7 @@
                 {{authService.user()?.nombre}}
             </div>
             <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                <li><a>Gestionar topicos</a></li>
+                <li><a routerLink="topico/list">Gestionar topicos</a></li>
                 <li><a>Gestionar cuenta</a></li>
                 <li><a (click)="logout()">Cerrar sesión</a></li>
             </ul>
