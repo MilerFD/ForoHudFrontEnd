@@ -13,4 +13,8 @@ import { Icon } from "@shared/ui/icon/icon";
 export class DashboardHeader {
   public authService: AuthService = inject(AuthService);
   protected readonly AuthStatus = AuthStatus;
+
+  logout() {
+    this.authService.logout();
+  }
 }

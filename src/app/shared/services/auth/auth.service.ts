@@ -33,7 +33,6 @@ export class AuthService {
             )
     }
 
-
     handleAuthSuccess(authentication: AuthenticationSuccessDTO): boolean {
         this._status.set(AuthStatus.Authenticated);
         this._token.set(authentication.token);
@@ -43,11 +42,15 @@ export class AuthService {
     }
 
     handleAuthError(): boolean {
+        this.logout();
+        return false;
+    }
+
+    logout() {
         this._token.set(null);
         this._user.set(null);
         this._status.set(AuthStatus.NotAuthenticated);
         localStorage.removeItem("token");
-        return false;
     }
 
 }
