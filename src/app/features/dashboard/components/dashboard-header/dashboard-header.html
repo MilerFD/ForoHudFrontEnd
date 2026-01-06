@@ -4,11 +4,11 @@
         <h2 class="text-2xl">El resolvedor de dudas</h2>
     </div>
     <div class="navbar-end">
-        @if(this.authService.status == AuthStatus.Authenticated){
+        @if(this.authService.status() == AuthStatus.Authenticated){
         <div class="dropdown">
             <div tabindex="0" role="button" class="btn m-1">
                 <icon name="mdi:user-circle-outline"></icon>
-                {{authService.user?.nombre}}
+                {{authService.user()?.nombre}}
             </div>
             <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
                 <li><a>Gestionar topicos</a></li>
@@ -19,7 +19,7 @@
         <button class="btn btn-soft btn-ghost me-2" routerLink="auth/register">
             Crear cuenta
         </button>
-        <button class="btn btn-success">
+        <button class="btn btn-success" routerLink="auth/login">
             Iniciar sesion
         </button>
         }

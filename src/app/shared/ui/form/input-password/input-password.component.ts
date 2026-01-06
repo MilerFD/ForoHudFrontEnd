@@ -4,13 +4,14 @@ import { FormUtils } from '@utils/form.utils';
 import { Icon } from "@shared/ui/icon/icon";
 
 @Component({
-  selector: 'password-field',
+  selector: 'input-password',
   imports: [ReactiveFormsModule, Icon],
   templateUrl: './input-password.component.html',
 })
-export class PasswordFieldComponent {
+export class InputPassword {
 
   label = input.required<string>();
+  icon = input<string>();
   controlName = input.required<string>();
   formGroup = input.required<FormGroup>();
   formUtils = FormUtils;

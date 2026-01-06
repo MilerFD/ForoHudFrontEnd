@@ -1,7 +1,9 @@
-<div role="alert" [class]="getClassAlert(type()) ">
-    @if(icon()){
-    <span [class]="icon()"></span>
-    }
-    <div> {{title()}} </div>
+<div role="alert" [class]="getClassAlert(type())">
+    <div class="font-medium text-base flex">
+        @if(icon()){
+        <icon [name]="icon()!" class="text-lg me-1" />
+        }
+        <span>{{title()}}</span>
+    </div>
     <span> {{description()}} </span>
 </div>

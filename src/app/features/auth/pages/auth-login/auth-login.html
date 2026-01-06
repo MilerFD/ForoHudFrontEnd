@@ -1,11 +1,29 @@
-<form class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
-    <legend class="fieldset-legend">Iniciar sesión</legend>
+<form [formGroup]="loginForm" class="card w-full max-w-sm bg-base-200/80 border border-base-300 shadow-xl"
+    (ngSubmit)="onSubmit()">
 
-    <label class="label">Correo</label>
-    <input type="email" class="input" placeholder="Email" />
+    <div class="card-body space-y-4">
+        <div>
+            <h2 class="card-title text-lg">Iniciar sesión</h2>
+            <p class="text-sm text-base-content/70">
+                Ingresa y disfruta de la plataforma de topicos.
+            </p>
+        </div>
+        @if(this.loginForm.hasError('invalidCredentials')){
+        <app-alert-message [type]="alertType.error" title="Error de validación" icon="mdi:emoticon-sad-outline"
+            [description]="this.loginForm.getError('invalidCredentials')" />
+        }
+        <input-email label="Correo" controlName="email" icon="mdi:email-outline" [formGroup]="loginForm" />
 
-    <label class="label">Contraseña</label>
-    <input type="password" class="input" placeholder="Password" />
+        <input-password label="Contraseña" controlName="password" icon="mdi:key-outline" [formGroup]="loginForm" />
 
-    <button class="btn btn-neutral mt-4">Ingresar</button>
+        <div class="form-control mt-2">
+            <button class="btn btn-primary w-full" [disabled]="this.loginForm.disabled">
+                @if(this.isSubmit()){
+                <span class="loading loading-dots loading-sm"></span>
+                } @else {
+                Ingresar
+                }
+            </button>
+        </div>
+    </div>
 </form>

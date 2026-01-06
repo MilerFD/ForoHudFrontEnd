@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { AlertType } from './alert-type';
+import { Icon } from "@shared/ui/icon/icon";
 
 
 const dataTipoMessage = [
@@ -10,7 +11,7 @@ const dataTipoMessage = [
 ];
 @Component({
   selector: 'app-alert-message',
-  imports: [],
+  imports: [Icon],
   templateUrl: './alert-message.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -22,7 +23,7 @@ export class AlertMessage {
   public icon = input<string>();
 
   getClassAlert(value: AlertType): string {
-    return "alert " + dataTipoMessage[value];
+    return "alert inline-block w-full " + dataTipoMessage[value];
   }
 
 }

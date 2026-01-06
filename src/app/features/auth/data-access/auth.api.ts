@@ -1,17 +1,23 @@
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+import { DataLoginDTO } from '@auth/models/data.login.dto';
 import { environment } from '@environments/environment';
+import { AuthenticationSuccessDTO } from '@shared/models/auth/authentication-success.dto';
 import { RegisterUserDto } from '@shared/models/user/register-user.dto';
-import { SuccessRegisterUser } from '@shared/models/user/success-register-user.dto';
-import { catchError, Observable, pipe, throwError } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Injectable({ providedIn: 'root' })
 export class AuthApi {
-    public http = inject(HttpClient);
+    private http = inject(HttpClient);
     private baseUrl = environment.baseUrl;
 
-    public registerCuenta(dataRegisterUsuario: RegisterUserDto): Observable<SuccessRegisterUser> {
+    public registerCuenta(dataRegisterUsuario: RegisterUserDto): Observable<AuthenticationSuccessDTO> {
         return this.http
-            .post<SuccessRegisterUser>(`${this.baseUrl}/usuario/crear`, dataRegisterUsuario);
+            .post<AuthenticationSuccessDTO>(`${this.baseUrl}/usuario/crear`, dataRegisterUsuario);
+    }
+
+    public loginCuenta(dataEnterUser: DataLoginDTO): Observable<AuthenticationSuccessDTO> {
+        return this.http
+            .post<AuthenticationSuccessDTO>(`${this.baseUrl}/autenticacion`, dataEnterUser);
     }
 }

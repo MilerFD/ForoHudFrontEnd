@@ -1,7 +1,7 @@
 import { DetalleUserDto } from '@shared/models/user/detalle-user.dto';
 import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms'
-import { PasswordFieldComponent } from "@shared/ui/form/input-password/input-password.component";
+import { InputPassword } from "@shared/ui/form/input-password/input-password.component";
 import { FormUtils } from '@utils/form.utils';
 import { passwordMatchValidator } from '@utils/validators/password-match.validators';
 import { Router, RouterLink } from "@angular/router";
@@ -10,22 +10,18 @@ import { AuthApi } from '@auth/data-access/auth.api';
 import { RegisterUserDto } from '@shared/models/user/register-user.dto';
 import { InputField } from "@shared/ui/form/input-text/input-text.component";
 import { AuthService } from '@shared/services/auth/auth.service';
-import { SuccessRegisterUser } from '@shared/models/user/success-register-user.dto';
 import { catchError, finalize, tap, throwError } from 'rxjs';
-import { ErrorValidDto } from '@auth/models/error.valid.dto';
-import { JsonPipe } from '@angular/common';
-import { HttpErrorResponse } from '@angular/common/http';
 import { ApiError, FieldError } from '@core-http/http/api-error.model';
+import { AuthenticationSuccessDTO } from '@shared/models/auth/authentication-success.dto';
 
 @Component({
   selector: 'app-auth-register',
   imports: [
-    PasswordFieldComponent,
+    InputPassword,
     ReactiveFormsModule,
     InputEmail,
     InputField,
-    RouterLink,
-    JsonPipe
+    RouterLink
   ],
   templateUrl: './auth-register.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -74,11 +70,10 @@ export class AuthRegister {
     this.authApi
       .registerCuenta(dataRegistrarUsuario)
       .pipe(
-        tap((success: SuccessRegisterUser) => {
+        tap((success: AuthenticationSuccessDTO) => {
           this.authService.handleAuthSuccess(success);
           this.router.navigateByUrl("register/success");
         }),
-        //? Ya tengo un interceptor con cathError
         catchError((error: ApiError) => {
           if (error.kind === "validation") {
             queueMicrotask(() => {
